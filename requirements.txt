@@ -1,0 +1,5 @@
+Flask>=3.0,<4.0
+cryptography>=42.0
+pypdf>=5.0
+reportlab>=4.2
+pyHanko>=0.32,<0.33

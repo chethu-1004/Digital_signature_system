@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d1625">
+  <meta name="description" content="SignSecure local digital signature and document integrity platform">
+  <title>SignSecure — Digital Signature Platform</title>
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/responsive.css">
+  <script type="module" src="/assets/js/app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+      <a class="brand" href="#dashboard" data-page-link="dashboard" aria-label="SignSecure dashboard">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 3 27 7v8c0 7-4.7 11.8-11 14C9.7 26.8 5 22 5 15V7l11-4Z"/><path d="m11 16 3.1 3.1L21.5 12"/></svg></span>
+        <span><strong>SignSecure</strong><small>DOCUMENT INTEGRITY</small></span>
+      </a>
+
+      <div class="nav-label">WORKSPACE</div>
+      <nav class="side-nav">
+        <button class="nav-item active" data-page="dashboard"><span class="nav-icon" aria-hidden="true">⌂</span>Dashboard</button>
+        <button class="nav-item" data-page="sign"><span class="nav-icon" aria-hidden="true">✎</span>Sign Document</button>
+        <button class="nav-item" data-page="verify"><span class="nav-icon" aria-hidden="true">⌕</span>Verify Signature</button>
+        <button class="nav-item" data-page="history"><span class="nav-icon" aria-hidden="true">◷</span>Signature History</button>
+        <button class="nav-item" data-page="keys"><span class="nav-icon" aria-hidden="true">⚿</span>Key Management</button>
+        <button class="nav-item" data-page="reports"><span class="nav-icon" aria-hidden="true">▤</span>Reports</button>
+        <button class="nav-item" data-page="about"><span class="nav-icon" aria-hidden="true">ⓘ</span>About</button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="secure-indicator"><span class="pulse-dot"></span><span><strong>System Secure</strong><small>LOCAL · OFFLINE READY</small></span></div>
+        <div class="sidebar-foot">RSA-2048 <span>•</span> SHA-256</div>
+      </div>
+    </aside>
+
+    <div class="main-wrap">
+      <header class="topbar">
+        <button class="icon-button mobile-menu" id="mobile-menu" aria-label="Open navigation" aria-expanded="false"><span>☰</span></button>
+        <div class="breadcrumb"><span>SignSecure</span><span class="crumb-separator">/</span><strong id="page-title">Dashboard</strong></div>
+        <div class="topbar-actions">
+          <div class="local-pill"><span class="pulse-dot"></span>LOCAL SESSION</div>
+          <button class="icon-button theme-toggle" id="theme-toggle" aria-label="Switch to dark theme" title="Toggle light and dark theme"><span id="theme-icon">☾</span></button>
+          <div class="avatar" aria-label="Local user">CN</div>
+        </div>
+      </header>
+
+      <main id="main-content" tabindex="-1">
+        <section class="page active" id="page-dashboard" aria-labelledby="dashboard-heading">
+          <div class="page-heading">
+            <div><div class="eyebrow">OVERVIEW</div><h1 id="dashboard-heading">Good security starts with integrity.</h1><p>Your local workspace for signing and verifying documents.</p></div>
+            <div class="date-chip"><span class="date-icon">◷</span><span id="today-label">Local workspace</span></div>
+          </div>
+          <div class="stat-grid" id="stats-grid" aria-live="polite">
+            <article class="stat-card"><div class="stat-top"><span>Total Signatures</span><span class="stat-symbol blue">✎</span></div><strong class="stat-value" data-stat="total">—</strong><small>Documents signed locally</small></article>
+            <article class="stat-card"><div class="stat-top"><span>Valid Signatures</span><span class="stat-symbol green">✓</span></div><strong class="stat-value" data-stat="valid">—</strong><small>Latest check confirms integrity</small></article>
+            <article class="stat-card"><div class="stat-top"><span>Invalid Signatures</span><span class="stat-symbol red">!</span></div><strong class="stat-value" data-stat="invalid">—</strong><small>Latest check needs attention</small></article>
+            <article class="stat-card"><div class="stat-top"><span>Verification Checks</span><span class="stat-symbol violet">⌕</span></div><strong class="stat-value" data-stat="checks">—</strong><small>Checks recorded in local history</small></article>
+          </div>
+
+          <div class="dashboard-grid">
+            <section class="panel document-panel">
+              <div class="panel-heading"><div><div class="eyebrow">GET STARTED</div><h2>Select a document</h2><p>Choose a local file to calculate its SHA-256 fingerprint.</p></div><span class="step-mark">01</span></div>
+              <label class="dropzone" id="dashboard-dropzone" for="dashboard-file">
+                <input type="file" id="dashboard-file" aria-label="Choose a document to inspect">
+                <span class="drop-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 5h14l10 10v27H14a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4Z"/><path d="M28 5v11h10M17 25h14M17 32h14"/></svg></span>
+                <strong>Drop a file here, or <span>browse files</span></strong>
+                <small>Files stay on this computer · Up to 50 MB</small>
+                <span class="file-types">PDF <i>·</i> DOCX <i>·</i> TXT <i>·</i> JPG <i>·</i> PNG <i>·</i> ZIP <i>·</i> and more</span>
+              </label>
+              <div class="file-preview hidden" id="dashboard-preview" aria-live="polite">
+                <div class="file-avatar">▤</div><div class="file-data"><strong id="dash-file-name">—</strong><small id="dash-file-meta">—</small></div><span class="file-check" id="dash-hash-state">Calculating…</span>
+                <div class="hash-row"><span>SHA-256</span><code id="dash-file-hash">Calculating…</code><button class="copy-button" data-copy="dash-file-hash" aria-label="Copy SHA-256 hash">Copy</button></div>
+              </div>
+              <div class="panel-actions"><button class="button button-primary" id="dashboard-sign" disabled>Sign this document <span aria-hidden="true">→</span></button><span class="micro-copy">RSA-PSS signing happens locally</span></div>
+            </section>
+
+            <section class="panel quick-panel">
+              <div class="panel-heading"><div><div class="eyebrow">QUICK ACTIONS</div><h2>Secure your files</h2><p>Choose the next step in your workflow.</p></div></div>
+              <button class="quick-action" data-page="sign"><span class="quick-icon tint-blue">✎</span><span><strong>Sign a document</strong><small>Create a `.sig` file with your private key</small></span><span class="quick-arrow">→</span></button>
+              <button class="quick-action" data-page="verify"><span class="quick-icon tint-green">✓</span><span><strong>Verify a signature</strong><small>Check a document and its matching `.sig`</small></span><span class="quick-arrow">→</span></button>
+              <button class="quick-action" data-page="keys"><span class="quick-icon tint-purple">⚿</span><span><strong>Manage your keys</strong><small>Review or create your local RSA key pair</small></span><span class="quick-arrow">→</span></button>
+              <div class="local-note"><span aria-hidden="true">⌁</span><span><strong>Your files stay local</strong><small>SignSecure does not send files to a server or cloud service.</small></span></div>
+            </section>
+          </div>
+          <section class="panel recent-panel"><div class="section-title"><div><div class="eyebrow">RECENT ACTIVITY</div><h2>Latest signatures</h2></div><button class="text-button" data-page="history">View history <span>→</span></button></div><div class="table-wrap"><table><thead><tr><th>DOCUMENT</th><th>SHA-256</th><th>SIGNED AT</th><th>LAST VERIFICATION</th><th>STATUS</th></tr></thead><tbody id="recent-table"><tr><td colspan="5" class="empty-row">Loading local history…</td></tr></tbody></table></div></section>
+        </section>
+
+        <section class="page" id="page-sign" aria-labelledby="sign-heading">
+          <div class="page-heading"><div><div class="eyebrow">SIGNING WORKSPACE</div><h1 id="sign-heading">Sign a document</h1><p>Create a tamper-evident signature using your local RSA private key.</p></div><span class="protocol-chip"><span class="pulse-dot"></span>RSA-PSS · SHA-256</span></div>
+          <div class="workflow-steps" aria-label="Document signing progress"><div class="workflow-step active" data-step="1" aria-current="step"><span>1</span>Choose file</div><i data-link="1" aria-hidden="true"></i><div class="workflow-step" data-step="2"><span>2</span>Hash document</div><i data-link="2" aria-hidden="true"></i><div class="workflow-step" data-step="3"><span>3</span>Sign &amp; save</div></div>
+          <div class="sign-layout">
+            <div class="panel sign-main">
+              <div class="panel-heading"><div><div class="eyebrow">DOCUMENT INPUT</div><h2>Choose the document to sign</h2><p>A SHA-256 digest is streamed from the file before signing.</p></div><span class="step-mark">01</span></div>
+              <label class="dropzone compact-drop" for="sign-file"><input type="file" id="sign-file" aria-label="Choose document to sign"><span class="drop-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 5h14l10 10v27H14a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4Z"/><path d="M28 5v11h10M17 25h14M17 32h14"/></svg></span><strong>Browse for a document</strong><small>Any file type · Maximum 50 MB</small></label>
+              <div class="document-card hidden" id="sign-document-card"><div class="file-avatar">▤</div><div class="file-data"><strong id="sign-file-name">—</strong><small id="sign-file-meta">—</small></div><button class="small-button" id="sign-remove">Change file</button><div class="detail-grid"><div><span id="sign-file-hash-label">SHA-256</span><code id="sign-file-hash">—</code></div><div><span>Signature algorithm</span><strong>RSA-PSS</strong></div><div><span>Hash algorithm</span><strong>SHA-256</strong></div><div><span>Key size</span><strong>2048-bit</strong></div></div></div>
+              <label class="pdf-signature-option" for="sign-embed-pdf"><input type="checkbox" id="sign-embed-pdf" disabled><span><strong>Embed a visible signature and barcode in this PDF</strong><small>Places a transparent barcode above the signer details in a signature block on the last page. It encodes the signer name and certificate fingerprint; the PDF reader checks the embedded signature. Avoid modifying an already-signed official PDF.</small></span></label>
+              <div class="signer-name-field hidden" id="signer-name-wrap"><label for="signer-name">Name displayed in the PDF</label><input id="signer-name" type="text" maxlength="64" autocomplete="name" placeholder="Enter signer name"><small id="signer-certificate-note">The default certificate is self-signed, so third-party PDF readers may show it as unknown.</small></div>
+              <div class="key-inline" id="sign-key-notice"><span class="inline-icon">⚿</span><span>Checking local key pair…</span></div>
+              <div class="panel-actions"><button class="button button-primary" id="sign-submit" disabled><span class="button-label">Sign Document</span><span class="button-spinner hidden"></span><span aria-hidden="true">→</span></button><span class="micro-copy">Private key never leaves local storage</span></div>
+              <p class="location-disclosure">Your browser will ask to share its location when signing. If unavailable or denied, signing continues without it.</p>
+              <div class="success-callout hidden" id="sign-success" role="status"><span class="success-check">✓</span><div><strong>DOCUMENT SIGNED SUCCESSFULLY</strong><small id="sign-success-detail">Your .sig file is ready.</small><small id="sign-location-detail">Signing location (browser-reported): Not captured</small><small class="hidden" id="sign-pdf-detail"></small><a id="bundle-download" class="hidden">Download document and .sig together (.zip) <span>↓</span></a><a id="document-download">Download signed document <span>↓</span></a><a id="signature-download">Download signature file (.sig) <span>↓</span></a><small class="download-note" id="sign-download-note">The document and matching `.sig` are available separately or together in a ZIP.</small></div></div>
+            </div>
+            <aside class="panel crypto-panel"><div class="eyebrow">SIGNATURE DETAILS</div><h2>What gets created?</h2><p>For PDFs, an embedded digital signature and a portable `.sig` file for SignSecure verification.</p><div class="crypto-chain"><div><span class="chain-icon blue">▤</span><span><strong>Your document</strong><small>Read in chunks</small></span></div><i></i><div><span class="chain-icon violet">#</span><span><strong>SHA-256 digest</strong><small>32-byte fingerprint</small></span></div><i></i><div><span class="chain-icon green">✎</span><span><strong>RSA-PSS signature</strong><small>Created with private key</small></span></div></div><div class="info-banner"><strong>Keep both files</strong><span>Use the `.sig` with SignSecure. PDF readers check the embedded signature; recipients may need to trust your local certificate.</span></div></aside>
+          </div>
+        </section>
+
+        <section class="page" id="page-verify" aria-labelledby="verify-heading">
+          <div class="page-heading"><div><div class="eyebrow">INTEGRITY CHECK</div><h1 id="verify-heading">Verify a signature</h1><p>Compare a document with its signed digest and verify the RSA-PSS signature.</p></div><span class="protocol-chip"><span class="pulse-dot"></span>LOCAL VERIFICATION</span></div>
+          <div class="verify-layout">
+            <section class="panel verify-input-panel"><div class="panel-heading"><div><div class="eyebrow">VERIFICATION INPUT</div><h2>Select both matching files</h2><p>The document and its `.sig` file are required.</p></div></div>
+              <label class="input-file-row" for="verify-document"><span class="input-file-icon blue">▤</span><span><strong>Document to verify</strong><small id="verify-document-name">Choose the original or current document</small></span><span class="choose-link">Browse</span><input type="file" id="verify-document" aria-label="Choose document to verify"></label>
+              <label class="input-file-row" for="verify-signature"><span class="input-file-icon violet">✎</span><span><strong>Signature file (.sig)</strong><small id="verify-signature-name">Choose the matching signature file</small></span><span class="choose-link">Browse</span><input type="file" id="verify-signature" accept=".sig,application/json" aria-label="Choose signature file"></label>
+              <div class="verify-key-status" id="verify-key-status"><span class="pulse-dot"></span>Checking public key…</div>
+              <button class="button button-primary full-button" id="verify-submit" disabled><span class="button-spinner hidden"></span><span class="button-label">Verify Signature</span><span aria-hidden="true">→</span></button>
+              <p class="location-disclosure">Verification records browser-reported coordinates when permitted. The check still runs if location is unavailable or denied.</p>
+            </section>
+            <section class="verify-results" id="verify-results" aria-live="polite">
+              <div class="panel verify-empty"><span class="empty-shield">✓</span><h2>Ready to verify</h2><p>Select a document and its signature file. We will calculate the current SHA-256 digest and check its signature.</p><div class="result-mini-steps"><span>01&nbsp; HASH</span><i></i><span>02&nbsp; VERIFY</span><i></i><span>03&nbsp; REPORT</span></div></div>
+            </section>
+          </div>
+          <section class="panel tamper-explainer"><span class="explainer-icon">⌁</span><div><div class="eyebrow">TAMPER DETECTION</div><h2>Change one byte. Change the fingerprint.</h2><p>If document contents change after signing, its SHA-256 digest changes. The signature check then reports <strong>INVALID</strong> and shows both digests so you can compare them.</p></div><div class="hash-compare" aria-hidden="true"><span>ORIGINAL <code>8ba4…90f1</code></span><b>≠</b><span>MODIFIED <code>ca02…d8b5</code></span></div></section>
+        </section>
+
+        <section class="page" id="page-history" aria-labelledby="history-heading">
+          <div class="page-heading history-page-heading"><div><div class="eyebrow">AUDIT TRAIL</div><h1 id="history-heading">Signature history</h1><p>Review signatures and verification outcomes saved on this device. Checks that do not match a local signature are listed as separate attempts.</p></div><div class="history-heading-actions"><button class="button button-secondary" id="history-refresh">↻ <span>Refresh history</span></button><button class="button button-danger" id="history-clear" disabled>Delete history</button><button class="button button-secondary" id="history-print">Print history</button></div></div>
+          <section class="panel history-panel"><div class="history-toolbar"><div class="filter-group" role="group" aria-label="Filter by latest verification status"><button class="filter-button active" data-filter="all">All <span id="count-all">0</span></button><button class="filter-button" data-filter="valid">Valid <span id="count-valid">0</span></button><button class="filter-button" data-filter="invalid">Invalid <span id="count-invalid">0</span></button></div><label class="search-box"><span aria-hidden="true">⌕</span><input type="search" id="history-search" placeholder="Search documents…" aria-label="Search signature history"></label></div>
+          <div class="table-wrap"><table><thead><tr><th>FILE NAME</th><th>SHA-256</th><th>ALGORITHM</th><th>SIGNED AT / CHECK</th><th>LAST VERIFICATION</th><th>STATUS</th><th>ACTIONS</th></tr></thead><tbody id="history-table"><tr><td colspan="7" class="empty-row">Loading signature history…</td></tr></tbody></table></div><div class="table-footer"><span id="history-count-label">Showing 0 records and checks</span><span>Saved in local SQLite database</span></div>
+          </section>
+          <section id="history-record-print" class="history-record-print hidden" aria-hidden="true"></section>
+        </section>
+
+        <section class="page" id="page-keys" aria-labelledby="keys-heading">
+          <div class="page-heading"><div><div class="eyebrow">CRYPTOGRAPHIC IDENTITY</div><h1 id="keys-heading">Key management</h1><p>Your private key signs files. Your public key verifies them.</p></div><span class="protocol-chip">RSA · 2048-BIT</span></div>
+          <section class="key-hero panel"><div class="key-hero-icon"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M40 10a16 16 0 0 0-15.2 20.9L7 48.7V57h9v-7h7v-7h7l5.1-5.1A16 16 0 1 0 40 10Zm0 10a6 6 0 1 1 0 12 6 6 0 0 1 0-12Z"/></svg></div><div><div class="eyebrow">LOCAL RSA KEY PAIR</div><h2 id="keys-title">Key pair status</h2><p id="keys-description">Checking protected local storage…</p><div class="fingerprint-row hidden" id="key-fingerprint"><span>PUBLIC KEY FINGERPRINT</span><code id="key-fingerprint-value"></code><button class="copy-button" data-copy="key-fingerprint-value">Copy</button></div></div><div class="key-hero-status" id="key-pair-badge"><span class="pulse-dot"></span>Checking</div></section>
+          <div class="key-cards"><article class="panel key-card"><div class="key-card-title"><span class="key-card-icon private">⌑</span><span><strong>Private key</strong><small>Used to create signatures</small></span></div><div class="key-status-line"><span class="status-dot" id="private-dot"></span><span>Status</span><strong id="private-status">—</strong></div><div class="key-status-line"><span class="status-dot"></span><span>Location</span><strong>Protected local storage</strong></div><div class="key-footnote">The private key is never sent to the browser or included in API responses.</div></article><article class="panel key-card"><div class="key-card-title"><span class="key-card-icon public">⌑</span><span><strong>Public key</strong><small>Used to verify signatures</small></span></div><div class="key-status-line"><span class="status-dot" id="public-dot"></span><span>Status</span><strong id="public-status">—</strong></div><div class="key-status-line"><span class="status-dot"></span><span>Algorithm</span><strong>RSA · 2048-bit</strong></div><div class="key-footnote">Share the public key with recipients who need to verify your signatures.</div><button class="button button-secondary key-export" id="export-public" disabled>↓ <span>Export Public Key</span></button></article></div>
+          <section class="panel key-actions"><div><div class="eyebrow">KEY LIFECYCLE</div><h2>Generate a new key pair</h2><p>Keys are saved in the local <code>keys/</code> folder. The private key is stored as a PEM file.</p></div><button class="button button-primary" id="generate-keys"><span class="button-label">Generate New Key Pair</span><span class="button-spinner hidden"></span><span aria-hidden="true">→</span></button></section>
+          <div class="warning-banner"><span>!</span><div><strong>Key replacement affects older signatures</strong><p>A new key pair replaces the current key files. Signatures made with a previous private key cannot be verified with the new public key. Keep a backup of older key pairs if you need to verify older signatures.</p></div></div>
+        </section>
+
+        <section class="page" id="page-reports" aria-labelledby="reports-heading">
+           <div class="page-heading"><div><div class="eyebrow">LOCAL RECORDS</div><h1 id="reports-heading">Verification reports</h1><p>Open a readable report here after a completed verification.</p></div></div>
+          <section class="panel report-intro"><span class="report-illustration">▤</span><div><h2>Verification report preview</h2><p>After verifying a document, choose <strong>Open report</strong> on the result or <strong>Report</strong> in signature history. The report appears on this page, with JSON and plain-text downloads available.</p><button class="button button-primary" data-page="history">Open signature history <span aria-hidden="true">→</span></button></div></section>
+          <section class="panel report-viewer hidden" id="report-viewer" aria-live="polite" aria-labelledby="report-view-title">
+            <div class="report-preview-heading"><div><div class="eyebrow">VERIFICATION REPORT</div><h2 id="report-view-title">Report preview</h2><p id="report-preview-subtitle"></p></div><span class="status-badge" id="report-result-badge"></span></div>
+            <div class="report-preview-grid" id="report-preview-grid"></div>
+            <p class="location-disclaimer">Locations are browser-reported descriptive metadata. They may be inaccurate or altered and are not authenticated by the RSA signature.</p>
+            <details class="report-json-details"><summary>Technical report data (JSON)</summary><pre id="report-json-output"></pre></details>
+            <div class="report-downloads" id="report-downloads"></div>
+          </section>
+          <section class="panel report-fields"><div class="eyebrow">REPORT CONTENTS</div><h2>Each report includes</h2><div class="report-field-grid"><span>Application and file name</span><span>Signed and current SHA-256</span><span>Signature and hash algorithms</span><span>RSA key size</span><span>Signature and verification timestamps</span><span>Hash match and verification result</span><span>Clear explanation of the outcome</span><span>Whether it matched a local signature record</span></div></section>
+          <section class="panel empty-report-list" id="empty-report-state"><span>◷</span><div><strong>No report is open yet</strong><small>Verify a document and choose Open report to display it here.</small></div></section>
+          <section class="panel empty-report-list"><span>◷</span><div><strong>Reports are created after a verification</strong><small>Completed checks are available from the history table.</small></div></section>
+        </section>
+
+        <section class="page" id="page-about" aria-labelledby="about-heading">
+          <div class="page-heading"><div><div class="eyebrow">ABOUT SIGNSECURE</div><h1 id="about-heading">Proof of document integrity.</h1><p>An offline-first academic demonstration of public-key digital signatures.</p></div><span class="protocol-chip"><span class="pulse-dot"></span>NO CLOUD · NO API</span></div>
+          <section class="about-hero panel"><div class="about-mark"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 5 54 13v16c0 14-9.4 23.6-22 30C19.4 52.6 10 43 10 29V13L32 5Z"/><path d="m22 31 7 7 14-15"/></svg></div><div><div class="eyebrow">DATA SECURITY & PRIVACY PROJECT</div><h2>SignSecure</h2><p>Sign a file's SHA-256 digest using RSA-PSS. Anyone with the matching public key can check whether the file still matches the signed digest.</p><div class="tech-pills"><span>Python</span><span>Flask</span><span>SQLite</span><span>cryptography</span><span>Vanilla JS</span></div></div></section>
+          <div class="about-grid"><article class="panel"><span class="about-card-icon blue">#</span><h3>Integrity</h3><p>SHA-256 gives the file contents a fixed-length digest. Even a small change produces a different digest.</p></article><article class="panel"><span class="about-card-icon green">✓</span><h3>Authentication</h3><p>RSA-PSS verification confirms a signature was created by the holder of the corresponding private key.</p></article><article class="panel"><span class="about-card-icon violet">⚿</span><h3>Local key custody</h3><p>The private key stays in local PEM storage. It is not stored in SQLite or returned to the browser.</p></article></div>
+          <div class="warning-banner"><span>i</span><div><strong>Academic demonstration limitation</strong><p>The private key is stored unencrypted on the local computer. Protect the device and back up keys securely. Verification establishes possession of a matching key; it does not independently prove a real-world identity or guarantee legal non-repudiation.</p></div></div>
+        </section>
+      </main>
+      <footer style="text-align: center;">
+      <p>&copy; 2026 SignSecure. All rights reserved.</p>
+      <p>Developed by Chethan N with ❤️</p>
+      </footer>
+      <footer class="app-footer"><span>SignSecure <span class="footer-dot">•</span> Local document integrity platform</span><span>RSA-PSS <span class="footer-dot">·</span> SHA-256 <span class="footer-dot">·</span> SQLite</span></footer>
+    </div>
+  </div>
+
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="false"></div>
+  <dialog class="app-modal" id="app-modal" aria-labelledby="modal-title"><form method="dialog"><button class="modal-close" aria-label="Close dialog">×</button></form><div class="modal-symbol" id="modal-symbol">!</div><h2 id="modal-title">Confirm action</h2><p id="modal-message"></p><div class="modal-actions"><button class="button button-secondary" id="modal-cancel">Cancel</button><button class="button button-secondary hidden" id="modal-print">Print</button><button class="button button-danger" id="modal-confirm">Continue</button></div></dialog>
+</body>
+</html>
